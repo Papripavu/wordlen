@@ -252,7 +252,7 @@
   }
 
   /* ---------- home ---------- */
-  #view-home{overflow-y:auto; align-items:center; padding:clamp(18px,5vh,44px) 16px 28px;}
+  #view-home{overflow:hidden; align-items:center; justify-content:center; padding:clamp(8px,2.2vh,28px) 16px clamp(8px,2vh,20px);}
   .home{width:min(520px,100%); display:flex; flex-direction:column; gap:14px;}
   .home-head{text-align:center; display:grid; gap:6px; margin-bottom:6px;}
   .eyebrow{margin:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); font-weight:700;}
@@ -280,6 +280,18 @@
   .card-actions .btn{flex:1;}
   .home-foot{text-align:center; font-size:.8rem; color:var(--text-dim); font-variant-numeric:tabular-nums; margin:4px 0 0;}
   .home-foot b{color:var(--text);}
+  /* the home screen always fits one screen: tighten as the screen gets shorter */
+  @media (max-height:900px){
+    .home{gap:10px;} .home-head{gap:3px; margin-bottom:0;}
+    .card{padding:12px 14px; gap:9px;} .card p{font-size:.8rem; line-height:1.35; margin-top:2px;}
+    .chip{padding:3px 9px; font-size:.72rem;} .card-actions .btn{padding-top:9px; padding-bottom:9px;}
+  }
+  @media (max-height:700px){
+    .eyebrow{display:none;} .home-head h2{font-size:1.2rem;}
+    .card{padding:10px 12px; gap:7px;} .card-top{gap:12px;} .card h3{font-size:1.05rem;}
+    .card p{font-size:.76rem; line-height:1.3;} .home-foot{margin:0; font-size:.74rem;}
+  }
+  @media (max-height:600px){ .card p{display:none;} .art{transform:scale(.85);} }
 
   /* ---------- quadlen boards ----------
      Boards stretch to fill the play area: row height comes from the free height and
